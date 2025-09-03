@@ -1,0 +1,246 @@
+﻿@model CitMed.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = "_Layout";
+}
+
+<!-- Importa Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    :root {
+        --color-primario-dental: #0066cc;
+        --color-acento-dental: #00b4d8;
+        --color-texto-oscuro: #333;
+        --fondo-degradado: linear-gradient(135deg, #0066cc 0%, #4a90e2 100%);
+        --fondo-claro: #f8f9fa;
+        --fondo-panel: #ffffff;
+    }
+
+    .body-login {
+        background: var(--fondo-claro);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .login-panel {
+        display: flex;
+        max-width: 950px;
+        background-color: var(--fondo-panel);
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 102, 204, 0.1);
+        overflow: hidden;
+        width: 100%;
+    }
+
+    .branding-section {
+        width: 45%;
+        background: var(--fondo-degradado);
+        color: white;
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .branding-icon {
+        font-size: 80px;
+        color: var(--color-acento-dental);
+        margin-bottom: 20px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .branding-features {
+        margin-top: 40px;
+        text-align: left;
+    }
+
+        .branding-features p {
+            margin: 10px 0;
+            font-size: 1.05rem;
+        }
+
+        .branding-features i {
+            margin-right: 8px;
+            color: var(--color-acento-dental);
+        }
+
+    .form-section {
+        width: 55%;
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .form-title {
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--color-texto-oscuro);
+        margin-bottom: 5px;
+    }
+
+    .form-subtitle {
+        color: #6c757d;
+        margin-bottom: 30px;
+    }
+
+    .input-group-login {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+    .input-label {
+        font-weight: 500;
+        color: var(--color-texto-oscuro);
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .input-field {
+        width: 100%;
+        padding: 12px 40px 12px 15px; /* espacio extra a la derecha para el ojito */
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        background-color: #fafbfc;
+        transition: all 0.3s ease;
+    }
+
+        .input-field:focus {
+            border-color: var(--color-acento-dental);
+            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+            background-color: white;
+            outline: none;
+        }
+
+    .password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #999;
+        font-size: 1.2rem;
+    }
+
+        .password-toggle:hover {
+            color: var(--color-acento-dental);
+        }
+
+    .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: var(--fondo-degradado);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.2);
+        }
+</style>
+
+<div class="body-login">
+    <div class="login-panel">
+        <!-- Lado izquierdo -->
+        <div class="branding-section">
+            <!-- Icono médico en lugar del diente -->
+            <i class="fas fa-stethoscope branding-icon"></i>
+            <h1>CitMed Pro</h1>
+            <p>El software que tu clínica necesita</p>
+
+            <!-- Lista de características con iconos -->
+            <div class="branding-features">
+                <p><i class="fas fa-calendar-check"></i>Gestión de citas</p>
+                <p><i class="fas fa-user-injured"></i>Control de pacientes</p>
+                <p><i class="fas fa-chart-line"></i>Reportes y estadísticas</p>
+            </div>
+        </div>
+
+        <!-- Lado derecho -->
+        <div class="form-section">
+            <h2 class="form-title">Iniciar Sesión</h2>
+            <p class="form-subtitle">Ingresa tus credenciales para acceder</p>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+            }
+
+            <form asp-action="Login" asp-controller="Auth" method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div class="input-group-login">
+                    <label asp-for="Correo" class="input-label">
+                        <i class="fas fa-user-circle me-2"></i>@Html.DisplayNameFor(m => m.Correo)
+                    </label>
+                    <input asp-for="Correo" class="input-field" placeholder="ejemplo@clinica.com" />
+                    <span asp-validation-for="Correo" class="text-danger small"></span>
+                </div>
+
+                <!-- Campo de contraseña con ojito centrado -->
+                <div class="input-group-login">
+                    <label asp-for="Password" class="input-label">
+                        <i class="fas fa-lock me-2"></i>@Html.DisplayNameFor(m => m.Password)
+                    </label>
+                    <input asp-for="Password" id="passwordInput" type="password" class="input-field" placeholder="Ingresa tu contraseña" />
+                    <i class="fas fa-eye-slash password-toggle" id="togglePassword"></i>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex align-items-center mb-4">
+                    <input asp-for="RecordarCredenciales" class="form-check-input" style="width: 18px; height: 18px; accent-color: var(--color-primario-dental);" />
+                    <label asp-for="RecordarCredenciales" class="form-check-label ms-2 text-muted">
+                        @Html.DisplayNameFor(m => m.RecordarCredenciales)
+                    </label>
+                </div>
+
+                <div class="d-grid mb-4">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <a asp-action="RecuperarPassword" asp-controller="Auth" class="link-password-recovery">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('passwordInput');
+
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener('click', function () {
+                    const type = passwordInput.type === 'password' ? 'text' : 'password';
+                    passwordInput.type = type;
+                    this.classList.toggle('fa-eye-slash');
+                    this.classList.toggle('fa-eye');
+                });
+            }
+        });
+    </script>
+}

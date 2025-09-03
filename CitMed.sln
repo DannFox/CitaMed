@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CitMed", "CitMed\CitMed.csproj", "{02EAB634-C4D2-4972-A23C-31F808E3363E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{02EAB634-C4D2-4972-A23C-31F808E3363E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02EAB634-C4D2-4972-A23C-31F808E3363E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02EAB634-C4D2-4972-A23C-31F808E3363E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02EAB634-C4D2-4972-A23C-31F808E3363E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D943DCAD-1BC1-42E2-B716-A22675F0A8C3}
+	EndGlobalSection
+EndGlobal
