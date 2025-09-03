@@ -7,7 +7,7 @@ namespace CitMed.Models
     public class Empleado
     {
         [Key]
-        public int Id { get; set; }
+        public int id_empleado { get; set; }
 
         [Required(ErrorMessage = "Los nombres son obligatorios")]
         [StringLength(100, ErrorMessage = "Los nombres no pueden exceder 100 caracteres")]
@@ -20,6 +20,8 @@ namespace CitMed.Models
         [Required(ErrorMessage = "El genero es obligatorio")]
         [StringLength(1)]
         public string Genero { get; set; } = string.Empty;
+
+        public int? EspecialidadId { get; set; }
 
         [Required(ErrorMessage = "La fecha de nacimiento es obligatoria")]
         [DataType(DataType.Date)]
@@ -41,21 +43,30 @@ namespace CitMed.Models
         [StringLength(100)]
         public string Correo { get; set; } = string.Empty;
 
+        [Phone]
+        [StringLength(15)]
+        public string? Telefono { get; set; }
+
         [Required(ErrorMessage = "La dirrecion es obligatoria")]
         [StringLength(200)]
         public string Direccion { get; set; } = string.Empty;
 
-        [Required]
-        public bool Estado { get; set; } = true;
+        public enum EstadoEmpleado { Activo, Inactivo,
+            Suspendido
+        }
+        public EstadoEmpleado Estado { get; set; } = EstadoEmpleado.Activo;
 
 
         [Required]
         public DateTime FechaCreacion { get; set; } = DateTime.Now;
-        public DateTime? FechaActualizacion { get; set; }
+
+        public DateTime FechaModificacion { get; set; } = DateTime.Now;
 
         //Propiedades de navegación
         public virtual Credencial? Credencial { get; set; }
         public virtual ICollection<TokenRecuperacion> TokenRecuperacion { get; set; } = new List<TokenRecuperacion>();
+        [ForeignKey("EspecialidadId")]
+        public virtual Especialidad? Especialidad { get; set; }
 
         //Propiedas calculadas 
         [NotMapped]

@@ -25,6 +25,16 @@ namespace CitMed.Data
                 .HasOne(p => p.HistorialMedico)
                 .WithOne(h => h.Paciente)
                 .HasForeignKey<HistorialMedico>(h => h.id_paciente);
+
+            modelBuilder.Entity<Empleado>()
+                .HasOne(e => e.Credencial)
+                .WithOne(c => c.Empleado)
+                .HasForeignKey<Credencial>(c => c.IdEmpleado);
+            modelBuilder.Entity<Empleado>()
+                .HasOne(e => e.Especialidad)
+                .WithMany(es => es.Empleados)
+                .HasForeignKey(e => e.EspecialidadId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

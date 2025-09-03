@@ -3,6 +3,7 @@ using CitMed.Helpers;
 using CitMed.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace CitMed.Controllers
 {
@@ -32,7 +33,7 @@ namespace CitMed.Controllers
 
            var empleado = await _context.Empleados
                 .Include(e => e.Credencial)
-                .FirstOrDefaultAsync(e => e.Correo == model.Correo && e.Estado);
+                .FirstOrDefaultAsync(e => e.Correo == model.Correo && e.Estado == Models.Empleado.EstadoEmpleado.Activo );
             if (empleado == null || empleado.Credencial == null)
             {
                 TempData["ErrorMessage"] = "Usuario o contraseña incorrectos";
