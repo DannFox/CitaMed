@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CitMed.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250826195524_Entidades_Pacientes_HistorialMedico")]
-    partial class Entidades_Pacientes_HistorialMedico
+    [Migration("20250911195154_AddCitas")]
+    partial class AddCitas
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +24,41 @@ namespace CitMed.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("CitMed.Models.Cita", b =>
+                {
+                    b.Property<int>("id_cita")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id_cita"));
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Motivo")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("id_empleado")
+                        .HasColumnType("int");
+
+                    b.Property<int>("id_paciente")
+                        .HasColumnType("int");
+
+                    b.HasKey("id_cita");
+
+                    b.HasIndex("id_empleado");
+
+                    b.HasIndex("id_paciente");
+
+                    b.ToTable("Cita");
+                });
 
             modelBuilder.Entity("CitMed.Models.Credencial", b =>
                 {
@@ -68,11 +103,11 @@ namespace CitMed.Migrations
 
             modelBuilder.Entity("CitMed.Models.Empleado", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("id_empleado")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id_empleado"));
 
                     b.Property<string>("Apellidos")
                         .IsRequired()
@@ -94,13 +129,16 @@ namespace CitMed.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<bool>("Estado")
-                        .HasColumnType("bit");
+                    b.Property<int?>("EspecialidadId")
+                        .HasColumnType("int");
 
-                    b.Property<DateTime?>("FechaActualizacion")
-                        .HasColumnType("datetime2");
+                    b.Property<int>("Estado")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("FechaModificacion")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("FechaNacimiento")
@@ -121,9 +159,40 @@ namespace CitMed.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.HasKey("Id");
+                    b.Property<string>("Telefono")
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.HasKey("id_empleado");
+
+                    b.HasIndex("EspecialidadId");
 
                     b.ToTable("Empleados");
+                });
+
+            modelBuilder.Entity("CitMed.Models.Especialidad", b =>
+                {
+                    b.Property<int>("id_especialidad")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id_especialidad"));
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("Estado")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("id_especialidad");
+
+                    b.ToTable("Especialidad");
                 });
 
             modelBuilder.Entity("CitMed.Models.HistorialMedico", b =>
@@ -247,6 +316,25 @@ namespace CitMed.Migrations
                     b.ToTable("TokensRecuperacion");
                 });
 
+            modelBuilder.Entity("CitMed.Models.Cita", b =>
+                {
+                    b.HasOne("CitMed.Models.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("id_empleado")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CitMed.Models.Paciente", "Paciente")
+                        .WithMany()
+                        .HasForeignKey("id_paciente")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Empleado");
+
+                    b.Navigation("Paciente");
+                });
+
             modelBuilder.Entity("CitMed.Models.Credencial", b =>
                 {
                     b.HasOne("CitMed.Models.Empleado", "Empleado")
@@ -256,6 +344,16 @@ namespace CitMed.Migrations
                         .IsRequired();
 
                     b.Navigation("Empleado");
+                });
+
+            modelBuilder.Entity("CitMed.Models.Empleado", b =>
+                {
+                    b.HasOne("CitMed.Models.Especialidad", "Especialidad")
+                        .WithMany("Empleados")
+                        .HasForeignKey("EspecialidadId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Especialidad");
                 });
 
             modelBuilder.Entity("CitMed.Models.HistorialMedico", b =>
@@ -285,6 +383,11 @@ namespace CitMed.Migrations
                     b.Navigation("Credencial");
 
                     b.Navigation("TokenRecuperacion");
+                });
+
+            modelBuilder.Entity("CitMed.Models.Especialidad", b =>
+                {
+                    b.Navigation("Empleados");
                 });
 
             modelBuilder.Entity("CitMed.Models.Paciente", b =>

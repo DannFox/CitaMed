@@ -22,6 +22,41 @@ namespace CitMed.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("CitMed.Models.Cita", b =>
+                {
+                    b.Property<int>("id_cita")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("id_cita"));
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Motivo")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("id_empleado")
+                        .HasColumnType("int");
+
+                    b.Property<int>("id_paciente")
+                        .HasColumnType("int");
+
+                    b.HasKey("id_cita");
+
+                    b.HasIndex("id_empleado");
+
+                    b.HasIndex("id_paciente");
+
+                    b.ToTable("Cita");
+                });
+
             modelBuilder.Entity("CitMed.Models.Credencial", b =>
                 {
                     b.Property<int>("IdCredencial")
@@ -276,6 +311,25 @@ namespace CitMed.Migrations
                     b.HasIndex("IdEmpleado");
 
                     b.ToTable("TokensRecuperacion");
+                });
+
+            modelBuilder.Entity("CitMed.Models.Cita", b =>
+                {
+                    b.HasOne("CitMed.Models.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("id_empleado")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("CitMed.Models.Paciente", "Paciente")
+                        .WithMany()
+                        .HasForeignKey("id_paciente")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Empleado");
+
+                    b.Navigation("Paciente");
                 });
 
             modelBuilder.Entity("CitMed.Models.Credencial", b =>

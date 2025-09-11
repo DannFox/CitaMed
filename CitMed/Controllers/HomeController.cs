@@ -1,16 +1,21 @@
-﻿using System.Diagnostics;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
+using CitMed.Data;
 using CitMed.Models;
+using CitMed.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CitMed.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly ApplicationDbContext _context;
         private readonly ILogger<HomeController> _logger;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ApplicationDbContext context, ILogger<HomeController> logger)
         {
             _logger = logger;
+            _context = context;
         }
 
         public IActionResult Index()
@@ -20,9 +25,17 @@ namespace CitMed.Controllers
         }
 
         // ← AGREGAR ESTE MÉTODO ↓
-        public IActionResult Dashboard()
+        public async Task<IActionResult> Dashboard()
         {
-            return View();
+
+            var model = new DashboardViewModel
+            { 
+                CitasHoy = await _context.Citas.CountAsync(c => c.Fecha.Date == DateTime.Today),
+                CitasPendientes = await _context.Citas.CountAsync(c => c.Estado == "Pendiente"),
+                PacientesActivos = await _context.Pacientes.CountAsync(p => p.Estado),
+                MedicosActivos = await _context.Empleados.CountAsync(e => e.Estado == CitMed.Models.Empleado.EstadoEmpleado.Activo && e.EspecialidadId != null)
+            };
+            return View(model);
         }
 
         public IActionResult Privacy()

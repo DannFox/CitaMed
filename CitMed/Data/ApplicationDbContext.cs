@@ -16,6 +16,7 @@ namespace CitMed.Data
 
         public DbSet<Paciente> Pacientes { get; set; }
         public DbSet<HistorialMedico> HistorialesMedicos { get; set; }
+        public DbSet<Cita> Citas { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -30,11 +31,25 @@ namespace CitMed.Data
                 .HasOne(e => e.Credencial)
                 .WithOne(c => c.Empleado)
                 .HasForeignKey<Credencial>(c => c.IdEmpleado);
+
             modelBuilder.Entity<Empleado>()
                 .HasOne(e => e.Especialidad)
                 .WithMany(es => es.Empleados)
                 .HasForeignKey(e => e.EspecialidadId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Cita>()
+                .HasOne(c => c.Paciente)
+                .WithMany()
+                .HasForeignKey(c => c.id_paciente)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Cita>()
+                .HasOne(c => c.Empleado)
+                .WithMany()
+                .HasForeignKey(c => c.id_empleado)
+                .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }

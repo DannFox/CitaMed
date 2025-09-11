@@ -1,4 +1,6 @@
-﻿@{
+﻿@model CitMed.Models.ViewModels.DashboardViewModel
+
+@{
     ViewData["Title"] = "Dashboard";
 }
 
@@ -87,7 +89,7 @@
                                     <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
                                         Citas de Hoy
                                     </div>
-                                    <div class="h5 mb-0 font-weight-bold text-gray-800">15</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.CitasHoy</div>
                                 </div>
                                 <div class="col-auto">
                                     <i class="fas fa-calendar-check fa-2x text-gray-300"></i>
@@ -105,7 +107,7 @@
                                     <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
                                         Pacientes Activos
                                     </div>
-                                    <div class="h5 mb-0 font-weight-bold text-gray-800">248</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.PacientesActivos</div>
                                 </div>
                                 <div class="col-auto">
                                     <i class="fas fa-users fa-2x text-gray-300"></i>
@@ -123,7 +125,7 @@
                                     <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
                                         Citas Pendientes
                                     </div>
-                                    <div class="h5 mb-0 font-weight-bold text-gray-800">7</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.CitasPendientes</div>
                                 </div>
                                 <div class="col-auto">
                                     <i class="fas fa-clock fa-2x text-gray-300"></i>
@@ -141,7 +143,7 @@
                                     <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
                                         Médicos Disponibles
                                     </div>
-                                    <div class="h5 mb-0 font-weight-bold text-gray-800">12</div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.MedicosActivos</div>
                                 </div>
                                 <div class="col-auto">
                                     <i class="fas fa-user-md fa-2x text-gray-300"></i>
